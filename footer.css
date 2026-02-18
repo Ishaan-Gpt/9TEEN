@@ -351,4 +351,21 @@
         flex-direction: column;
         gap: 15px;
     }
+
+    /* Slow ticker on mobile for readability */
+    .footer-ticker {
+        animation-duration: 35s;
+    }
+
+    /* CTA title word-break fix */
+    .cta-title {
+        word-break: break-word;
+        font-size: clamp(3rem, 18vw, 11vw);
+        line-height: 1;
+    }
+
+    /* Ticker font size */
+    .footer-ticker span {
+        font-size: 1.4rem;
+    }
 }

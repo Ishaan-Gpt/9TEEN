@@ -22,6 +22,7 @@
     padding: 0;
     box-sizing: border-box;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -33,6 +34,20 @@ body {
     width: 100%;
     margin: 0;
     padding: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+a,
+button,
+.track-item,
+.bento-item,
+.gallery-card,
+.ticket-btn,
+.menu-btn,
+.social-pill,
+.mobile-nav-link,
+.back-to-top {
+    touch-action: manipulation;
 }
 
 /* Selection Color */
@@ -109,7 +124,7 @@ body {
 
 .section-title {
     font-family: var(--font-secondary);
-    font-size: 8rem;
+    font-size: clamp(3rem, 8vw, 8rem);
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -4px;
@@ -145,7 +160,7 @@ canvas#hero-canvas {
 
 .hero-title {
     font-family: var(--font-secondary);
-    font-size: 15vw;
+    font-size: clamp(4rem, 15vw, 15rem);
     font-weight: 900;
     color: transparent !important;
     /* HOLLOW */
@@ -200,6 +215,16 @@ nav {
 
 .links a:hover {
     opacity: 1;
+}
+
+.menu-btn {
+    display: none;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    cursor: pointer;
 }
 
 /* --- MUSIC SECTION (FIXED CD COLOR) --- */
@@ -533,7 +558,7 @@ body::after {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 30vw;
+    font-size: clamp(10rem, 30vw, 30rem);
     font-weight: 900;
     opacity: 0.1;
     /* More visible */
