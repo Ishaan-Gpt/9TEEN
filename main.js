@@ -543,6 +543,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- MOBILE MENU LOGIC ---
     const menuBtn = document.querySelector('.menu-btn');
     const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+    const closeMenuBtn = document.querySelector('.close-menu-btn'); // NEW INTERNAL CLOSE BTN
     const mobileLinks = document.querySelectorAll('.mobile-nav-link');
     let isMenuOpen = false;
 
@@ -554,7 +555,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 // Open Menu
                 mobileMenuOverlay.classList.add('active');
                 menuBtn.textContent = 'CLOSE';
-                document.body.style.overflow = 'hidden'; // Lock scroll
+                menuBtn.classList.add('open');
+                document.body.style.overflow = 'hidden';
 
                 gsap.to(mobileLinks, {
                     y: 0,
@@ -570,6 +572,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
+        // Close on internal close button click
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        }
+
         // Close on link click
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -581,7 +590,8 @@ document.addEventListener("DOMContentLoaded", () => {
             isMenuOpen = false;
             mobileMenuOverlay.classList.remove('active');
             menuBtn.textContent = 'MENU';
-            document.body.style.overflow = 'auto'; // Unlock scroll
+            menuBtn.classList.remove('open');
+            document.body.style.overflow = 'auto';
 
             gsap.to(mobileLinks, {
                 y: 30,
@@ -592,6 +602,35 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
     }
+
+    // ── Scroll-Aware Nav ──
+    const navEl = document.querySelector('nav');
+    const navLinks = document.querySelectorAll('.links a');
+    const sections = document.querySelectorAll('section[id]');
+
+    // Add .scrolled class when user scrolls past hero
+    lenis.on('scroll', ({ scroll }) => {
+        if (scroll > 60) {
+            navEl.classList.add('scrolled');
+        } else {
+            navEl.classList.remove('scrolled');
+        }
+
+        // Active link highlighting
+        let current = '';
+        sections.forEach(section => {
+            if (scroll >= section.offsetTop - 120) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+
 
     // ScrollTrigger Refresh on resize (debounced)
     let resizeTimer;

@@ -326,6 +326,28 @@
     color: var(--blood-light, #ff0000);
 }
 
+.made-by {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hikity-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 1px;
+}
+
+.hikity-link:hover {
+    color: var(--blood-light, #ff0000);
+    border-bottom-color: var(--blood-light, #ff0000);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .footer-grid-layout {

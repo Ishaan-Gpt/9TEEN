@@ -170,51 +170,103 @@ canvas#hero-canvas {
     filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.4));
 }
 
-/* --- NAVBAR (NORMAL NO EFFECT) --- */
+/* --- NAVBAR (PREMIUM REDESIGN) --- */
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 30px 50px;
+    padding: 18px 40px;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0);
+    transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0);
+}
+
+nav.scrolled {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 40px;
 }
 
 .logo {
     font-family: var(--font-secondary);
-    font-weight: 800;
-    font-size: 1.5rem;
+    font-weight: 900;
+    font-size: 1.4rem;
     color: #fff;
     text-decoration: none;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.logo::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--blood-light);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--blood-light);
+    display: inline-block;
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.6);
+        opacity: 0.6;
+    }
 }
 
 .links {
     display: flex;
-    gap: 40px;
+    gap: 8px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 8px 16px;
+    backdrop-filter: blur(10px);
 }
 
 .links a {
-    color: #fff !important;
+    color: rgba(255, 255, 255, 0.65) !important;
     text-decoration: none;
     font-family: var(--font-primary);
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    font-size: 0.78rem;
     -webkit-text-stroke: 0px !important;
-    /* NORMAL */
-    opacity: 0.7;
-    transition: opacity 0.3s;
+    padding: 6px 14px;
+    border-radius: 50px;
+    transition: color 0.25s ease, background 0.25s ease;
+    position: relative;
 }
 
 .links a:hover {
-    opacity: 1;
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.links a.active {
+    color: #fff !important;
+    background: rgba(138, 3, 3, 0.35);
+    border: 1px solid rgba(138, 3, 3, 0.5);
 }
 
 .menu-btn {
@@ -223,8 +275,26 @@ nav {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 2px;
+    font-size: 0.78rem;
     color: #fff;
     cursor: pointer;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.menu-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.menu-btn.open {
+    background: rgba(138, 3, 3, 0.3);
+    border-color: var(--blood-light);
+    color: #fff;
 }
 
 /* --- MUSIC SECTION (FIXED CD COLOR) --- */
@@ -1649,50 +1719,95 @@ body.custom-cursor {
     cursor: none;
 }
 
-/* 6. Specialized Cursor */
+/* 6. Specialized Cursor — Black Glass Ring */
 .cursor {
     position: fixed;
     top: 0;
     left: 0;
-    width: 20px !important;
-    height: 20px !important;
+    width: 36px !important;
+    height: 36px !important;
     mix-blend-mode: normal !important;
-    background: transparent !important;
-    border: 2px solid var(--blood-light) !important;
+    /* Black glass fill */
+    background: rgba(0, 0, 0, 0.55) !important;
+    /* Thick frosted border — white tint */
+    border: 2px solid rgba(255, 255, 255, 0.18) !important;
     border-radius: 50% !important;
     pointer-events: none;
     z-index: 10000;
     transform: translate(-50%, -50%);
-    transition: width 0.3s, height 0.3s, background 0.3s;
-    backdrop-filter: blur(2px);
-    box-shadow: 0 0 15px var(--blood-light);
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    /* Strong frosted glass blur */
+    backdrop-filter: blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    /* Layered: outer red ambient + inner white rim highlight */
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 0 12px rgba(138, 3, 3, 0.5),
+        0 0 30px rgba(138, 3, 3, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 0 12px rgba(0, 0, 0, 0.5);
 }
 
+/* Tiny red center dot */
+.cursor::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 50, 50, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.7), 0 0 16px rgba(255, 0, 0, 0.3);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Active state — large dark glass bubble */
 .cursor.active {
-    width: 60px !important;
-    height: 60px !important;
-    background: rgba(138, 3, 3, 0.4) !important;
+    width: 80px !important;
+    height: 80px !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.1) !important;
     border-radius: 50% !important;
-    backdrop-filter: blur(4px);
-    border: none !important;
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 0 25px rgba(138, 3, 3, 0.4),
+        0 0 60px rgba(138, 3, 3, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
 }
 
+.cursor.active::after {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+}
+
+/* Trail — soft diffused red ambient glow */
 .cursor-trail {
     position: fixed;
     top: 0;
     left: 0;
-    width: 40px !important;
-    /* MUCH BIGGER COMET */
-    height: 40px !important;
-    background: var(--blood-light);
+    width: 70px !important;
+    height: 70px !important;
+    background: radial-gradient(circle,
+            rgba(138, 3, 3, 0.4) 0%,
+            rgba(138, 3, 3, 0.12) 40%,
+            transparent 70%);
     border-radius: 50% !important;
     pointer-events: none;
     z-index: 9998;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 25px var(--blood-light);
-    filter: blur(15px) !important;
+    filter: blur(14px) !important;
     mix-blend-mode: normal !important;
-    opacity: 0.5;
+    opacity: 0.65;
+    transition: opacity 0.3s ease;
 }
 
 /* 7. Tour Hover City Image */

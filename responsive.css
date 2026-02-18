@@ -4,6 +4,7 @@
    ============================================================ */
 
 /* ─── MOBILE MENU OVERLAY (Global, not in media query) ─── */
+/* ─── MOBILE MENU OVERLAY (Global, not in media query) ─── */
 .mobile-menu-overlay {
     position: fixed;
     top: 0;
@@ -18,14 +19,42 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Slide Animation */
+    transform: translateX(100%);
+    opacity: 1;
+    pointer-events: auto;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mobile-menu-overlay.active {
-    opacity: 1;
-    pointer-events: all;
+    transform: translateX(0);
+}
+
+/* Internal Close Button */
+.close-menu-btn {
+    position: absolute;
+    top: 24px;
+    right: 5vw;
+    /* Match container padding */
+    font-family: var(--font-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.78rem;
+    color: #fff;
+    cursor: pointer;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.close-menu-btn:hover {
+    background: rgba(138, 3, 3, 0.15);
+    border-color: var(--blood-light);
+    color: var(--blood-light);
 }
 
 .mobile-nav-links {
@@ -64,21 +93,30 @@
     letter-spacing: 2px;
     color: #fff;
     cursor: pointer;
-    padding: 8px 16px;
+    padding: 10px 20px;
     min-height: 44px;
     min-width: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: border-color 0.3s, color 0.3s;
-    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: background 0.25s ease, border-color 0.25s ease;
+    font-size: 0.78rem;
 }
 
 .menu-btn:hover {
-    border-color: var(--blood-light);
-    color: var(--blood-light);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.5);
 }
+
+.menu-btn.open {
+    background: rgba(138, 3, 3, 0.3);
+    border-color: var(--blood-light);
+}
+
 
 /* ─── LARGE DESKTOP (1200px and below) ─── */
 @media screen and (max-width: 1200px) {
@@ -111,14 +149,7 @@
         --section-padding: 100px 5vw;
     }
 
-    /* Navbar */
-    .links {
-        display: none;
-    }
-
-    .menu-btn {
-        display: flex !important;
-    }
+    /* Navbar — keep links visible on tablets/laptops */
 
     nav {
         padding: 20px 5vw;
@@ -1104,6 +1135,19 @@
    MOBILE-ONLY ANIMATION STYLES  (≤768px)
    ============================================================ */
 @media screen and (max-width: 768px) {
+
+    /* ── Navbar — hamburger on mobile only ── */
+    .links {
+        display: none !important;
+    }
+
+    .menu-btn {
+        display: flex !important;
+    }
+
+    nav {
+        padding: 14px 5vw;
+    }
 
     /* ── 1. HERO ── */
     .hero-letter {
